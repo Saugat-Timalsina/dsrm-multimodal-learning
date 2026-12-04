@@ -1,6 +1,6 @@
 # Release QA · December 3, 2026
 
-**Private faculty review scope.** 131 tracked files. 93 exact source copies, 9 documented release adaptations and 29 release-created files. The [release manifest](../RELEASE_MANIFEST.csv) covers every file except itself. The [source map](../SOURCE_TO_RELEASE_MAP.csv) records original and release identities and grouped exclusions. The full path-level ledger stays with the custodian because excluded names can disclose private information.
+Of the 131 files in this repository, 93 match the originals byte for byte. I adapted nine files and added 29 for this version. The [release manifest](../RELEASE_MANIFEST.csv) covers every file except itself. The [source map](../SOURCE_TO_RELEASE_MAP.csv) records original and release identities and grouped exclusions. I keep the complete inventory outside GitHub because some filenames contain private information.
 
 | Category | Files |
 |---|---:|
@@ -33,4 +33,4 @@ Ten release check groups passed, zero failed in the final run. These groups cove
 | Privacy and size | Reviewed staged paths, textual patterns, pseudonymous study codes, plot metadata and sizes. No detected credential or protected assessment payload. No general redistribution license. |
 | Git and integrity | Independent main, sole DSRM origin, empty private upstream at intake. Staged bytes checked against source mapping and release hashes. |
 
-The original Windows account label in frozen provenance is a generic workstation path. Only public study codes needed for method provenance remain. Review these again before public release. Automated scans cannot prove absence of sensitive information. File counts and checksums cannot establish scientific validity.
+The original Windows account label in frozen provenance is a generic workstation path. Only public study codes needed for method provenance remain. These codes need another privacy review before public release. Automated scans cannot prove absence of sensitive information. File counts and checksums cannot establish scientific validity.

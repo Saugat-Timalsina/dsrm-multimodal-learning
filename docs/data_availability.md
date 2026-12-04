@@ -1,8 +1,8 @@
-# Data access, attribution and redistribution
+# Data sources and access
 
-Jens Madsen, Nikhil Kuppa and Lucas Parra, *The Brain, Body, and Behavior Dataset (BBBD): Multimodal Recordings during Educational Videos*. Obtain the [Zenodo v1.1 record](https://zenodo.org/records/22968459) and cite the [Scientific Data descriptor](https://doi.org/10.1038/s41597-026-07215-1). The record lists [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve attribution, identify changes and check terms on the exact files obtained. This project selected trials, summarized signals and computed new model outputs. The dataset authors do not endorse this analysis.
+I used Experiments 2 and 3 from the *Brain, Body, and Behavior Dataset* by Jens Madsen, Nikhil Kuppa and Lucas Parra. The recordings are available from [Zenodo](https://zenodo.org/records/22968459). The authors describe the experiments in [Scientific Data](https://doi.org/10.1038/s41597-026-07215-1).
 
-The recovery audit matched E2/E3 paths and sizes to that release. Earlier archives share checksums. A later record differs in member sizes. The exact historical download instance is unresolved. Record the version and hashes of any independently obtained files.
+The file paths and sizes in the original study inventory match Zenodo version 1.1. An earlier release shares the archive checksums, so I cannot determine which download supplied the original files. Some file sizes differ in a later release. For comparisons with these results, please record the version and checksums you use.
 
 ## Expected input layout
 
@@ -15,10 +15,16 @@ derivatives/sub-XX/ses-YY/beh/BASE_desc-heartrate.tsv.gz
 derivatives/sub-XX/ses-YY/beh/BASE_desc-rpeak_timestamps.tsv.gz
 ```
 
-Keep associated metadata and sidecars. This layout alone cannot reconstruct missing historical adjudications.
+Keep the associated metadata and sidecars. The original participant selection decisions are a separate part of the study history.
 
-## What may be inspected here
+## What I have included
 
-Only project code, specifications, documentation, aggregate results, project plots and provenance records are distributed for private review. Public BBBD study codes remain where required by the cohort configuration, validation logic or frozen exclusion note. These pseudonyms can link back to the public archive. No raw recordings, individual feature vectors, participant score tables or trial predictions are supplied. Contact the project custodian for a separate access and ethics review before any row-level sharing. No access is promised.
+The repository contains the analysis code, aggregate results, figures and records needed to check the reported summaries. Some configuration files and exclusion notes retain public BBBD participant codes so that the cohort and paired exclusion can be traced.
 
-No third-party library, literature PDF, stimulus or outside figure is bundled. Install dependencies under their own terms. No blanket license is assigned to this repository. Confirm ownership, institutional terms, participant linkage risk and the intended software license before broader distribution.
+I have kept recordings, individual feature vectors, participant scores and trial predictions outside GitHub. The study codes can link those records back to the archive. Any request for individual records would need a separate review of the conditions for sharing them.
+
+## Attribution and terms
+
+Zenodo lists version 1.1 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit the dataset authors and identify any changes. The trial selection, extracted features and model results reported here are part of my analysis.
+
+The repository has no general software licence. The dataset and external software dependencies retain their own terms.

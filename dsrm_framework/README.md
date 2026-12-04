@@ -1,6 +1,12 @@
 # Offline Contracts v0.3
 
-The November 28 project review accepted a bounded offline implementation. This distribution contains the [runtime](offline_contracts/), [schemas and policy](spec/), [architecture crosswalk](architecture/), [invented example](examples/) and [release tests](tests/). It has no live acquisition, learner diagnosis, intervention engine or demonstrated educational effect. Independent transfer evaluation remains incomplete.
+I developed this part of the framework to handle a practical problem. Two streams can contain valid numbers and still refer to different trials or different time intervals. Before combining them, the software checks their identity, timing, validity and permitted use.
+
+The November 28 project review covered this offline implementation. Independent transfer evaluation is still pending. I have not tested the framework as a live intervention or measured its effect on learning.
+
+[Source code](offline_contracts/) · [Schemas and policy](spec/) · [Architecture](architecture/) · [Example](examples/) · [Tests](tests/)
+
+## Try the example
 
 Run from this directory using standard-library Python 3.11 or later.
 
@@ -9,8 +15,14 @@ python3 -B -m examples.demo
 python3 -B -m unittest discover -s tests -v
 ```
 
-The example requests right before left. The returned means are 9 and 4 in that order. The bundle carries block hashes, window, source references, configuration lineage and boundaries. Missing required evidence can produce abstention. Malformed input can produce rejection. No automatic fallback selects a different modality.
+The example supplies two synthetic streams, left and right, and requests the output in the reverse order. The result is `[9, 4]`, the mean of the right stream followed by the mean of the left. The output also records the window, source references and hashes used to construct it.
 
-**Distribution boundary.** The original evidence runner combines evaluation and reporting. It and its assessment inputs are excluded. The package retains the actual validation, archive adapter, timing, feature and assembly logic. A release-specific registry points only to [invented assumptions](examples/assumptions.json). The corresponding integrity manifest and its pinned digest in `contracts.py` differ from the accepted package. Hash checking remains active. These tests exercise the distributed subset. They cannot certify the original acceptance suite, independent transfer or physiological validity.
+If a required stream is missing, the software can abstain. If a request is malformed, it can reject it. It does not silently switch to a different set of inputs.
 
-The archive adapter preserves historical availability labels from its original context. Some upstream records are now available separately in this release. See the [updated ledger](../reproducibility/known_limitations.md).
+## Differences from the original package
+
+I kept the original evaluation runner and assessment materials separate. The version here uses a registry for the [synthetic example](examples/assumptions.json), with a corresponding integrity manifest and an updated hash in `contracts.py`. The validation, timing, feature and assembly rules are unchanged.
+
+The tests cover the code distributed here. They do not repeat the original assessment or establish the physiological meaning of a feature.
+
+The archive adapter retains the availability labels recorded when it was written. The [verification notes](../reproducibility/known_limitations.md) describe records recovered since then.

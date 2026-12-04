@@ -1,7 +1,5 @@
-# AI assistance and responsibility
+# Use of AI tools
 
-Project records describe AI-assisted planning, evidence review and research supervision support. Those reviews are internal aids. Faculty approval remains separate.
+I used AI tools for project planning, literature review and preparation of this repository. This included drafting and editing the documentation, organising files, adapting paths, preparing synthetic examples and tests, and checking the reported results against saved records.
 
-OpenAI Codex assisted with source inspection, packaging, documentation, path edits, synthetic examples, tests and read-only arithmetic and integrity checks for this release. It did not rerun extraction, tune classifiers or revise frozen results. The extent of earlier assistance with individual historical scripts and texts has not been independently reconstructed here.
-
-The human authors remain responsible for every claim, citation, code decision and permission. Reconcile the full assistance history and apply the selected venue’s current disclosure rules before submission.
+The repository work used the existing predictions and statistical outputs. It did not involve rerunning extraction, retraining classifiers or changing the frozen results. I am responsible for the interpretation and for reviewing the material before submission.

@@ -1,27 +1,52 @@
-# Methods and inferential target
+# EEG and cardiac classification methods
 
-For each classifier and metric, estimate the participant-average change from adding a sensor on the same evaluated trials. Each representation receives its own training-only tuning. This comparison includes the effect of re-tuning.
+I compared three ways of representing the same trial, using EEG alone, cardiac features alone and both together. For each classifier, I measured the change in performance for each held-out participant when I added the second set of features. I tuned each representation separately, so the comparison includes the effect of tuning.
 
-## Signal processing
+## Selecting a common window
 
-The [shared pipeline](../eeg_ecg_study/bbbd_phase5/src/bbbd_phase5/feature_pipeline.py) ends common support at the earliest of EEG duration, released heart-rate duration and last released R peak. Center a half-open 120 s interval there. V1 uses ceiling sample indices with a small epsilon. The recovered V2 crop uses ceiling without it. The November verification reports matching retained indices.
+The EEG recording, heart-rate series and R-peak timestamps did not always cover exactly the same duration. The [extraction code](../eeg_ecg_study/bbbd_phase5/src/bbbd_phase5/feature_pipeline.py) takes the earliest of their three end times, then centres a 120-second window within the common interval. The window includes its start and excludes its end.
 
-* **Cardiac.** Average released 128 Hz heart rate. Difference in-window R-peak times. Keep RR intervals from 0.30 through 2.00 s, requiring at least 30 and at least 80% valid. SDNN uses sample SD. RMSSD uses successive differences only across originally adjacent valid intervals. Both use milliseconds. No new R detector was fitted. See the [RR rule](../eeg_ecg_study/bbbd_phase5/config/rr_qc_rule.json).
-* **EEG.** The [V2 builder](../eeg_ecg_study/bbbd_phase5/scripts/14_build_phase5_v2_features.py) reads derivative BDF, reuses archived window coordinates and copies cardiac values. For each of 64 channels at 128 Hz, use one-sided mean Welch density on volt samples with constant detrending, Hann segments of 512 samples, 256 overlap and 512-point FFT. Integrate by trapezoids over inclusive 4–8, 8–13 and 13–30 Hz. V1 stopped theta and alpha one frequency bin early. Take log10 before averaging over [frontal, central, parietal and occipital electrodes](../eeg_ecg_study/bbbd_phase5/config/eeg_channel_region_mapping.json). Script 14 emits the V2 specification from embedded settings.
-* **Fusion.** Concatenate 12 EEG and three cardiac values before modeling. No extraction-stage normalization. All primary representations share keys.
+V1 subtracted a small numerical tolerance before rounding sample indices up. The recovered V2 code rounds up directly. The November check found that both rules gave the same indices for the retained windows.
 
-## Participant separation and tuning
+## Cardiac features
 
-Hold one participant out per experiment. For each candidate, rotate validation over the remaining participants. Maximize mean inner balanced accuracy, then macro-F1, then use [grid order](../eeg_ecg_study/results/support/phase6c_grid_order.json). Refit on the outer training set. Score its untouched participant once per trial.
+I used the heart-rate series and R-peak timestamps supplied with BBBD. Mean heart rate is the arithmetic mean of the 128 Hz samples in the window. Successive R-peak timestamps give the RR intervals.
 
-| Family | Search and preprocessing |
+The [quality rule](../eeg_ecg_study/bbbd_phase5/config/rr_qc_rule.json) accepts intervals from 0.30 to 2.00 seconds, inclusive. A window needs at least 30 valid intervals, and at least 80% of its intervals must be valid.
+
+* **SDNN** is the sample standard deviation of the valid intervals.
+* **RMSSD** is the square root of the mean squared difference between successive valid intervals. If an invalid interval separates two valid ones, the calculation skips that pair.
+
+Both measures are in milliseconds.
+
+## EEG features and early fusion
+
+The [V2 code](../eeg_ecg_study/bbbd_phase5/scripts/14_build_phase5_v2_features.py) uses the derivative EEG recordings and retains the V1 window coordinates and cardiac values. It estimates one-sided power spectral density for each of 64 channels sampled at 128 Hz. Welch’s method uses samples in volts, constant detrending, a 512-sample Hann window, 256 samples of overlap, a 512-point FFT and mean averaging.
+
+V2 integrates power by the trapezoidal rule over 4–8, 8–13 and 13–30 Hz, including both endpoints. In V1, the theta and alpha integrals stopped one frequency bin early. The V2 script writes the configuration from the settings in the code.
+
+For each band, I used the base-10 logarithm of channel power and averaged it within the [frontal, central, parietal and occipital regions](../eeg_ecg_study/bbbd_phase5/config/eeg_channel_region_mapping.json). This gave 12 EEG features. For early fusion, I appended the three cardiac features. There was no normalisation at extraction.
+
+## Training and evaluation
+
+I analysed each experiment separately. In each outer fold, I held out all trials from one participant. Within the remaining group, I held out each participant in turn to select the model settings. I used mean inner-fold balanced accuracy first, then macro-F1 to break ties. If a tie remained, I used the first setting in the [prespecified grid](../eeg_ecg_study/results/support/phase6c_grid_order.json).
+
+I then refitted the selected model on all outer training participants and predicted the condition for each trial of the held-out participant.
+
+| Classifier | Settings |
 |---|---|
-| [RBF SVM](../eeg_ecg_study/Phase6_ML/scripts/phase6d_svm_final.py) | C in 0.1, 1, 10, 100 and gamma in scale, 0.01, 0.1. Fit StandardScaler on each training split. |
-| [Random Forest](../eeg_ecg_study/Phase6_ML/scripts/phase6e_rf_final.py) | 300 bootstrap trees, square-root feature sampling, seed 2026. Depth unrestricted, 5 or 10 and minimum leaf size 1, 2 or 4. **Unscaled**, departing from the general Phase 4D rule. |
-| [kNN](../eeg_ecg_study/Phase6_ML/scripts/phase6f_knn_final.py) | Euclidean distance, odd k from 3 through 11, uniform or distance weights. Fit StandardScaler within training splits. |
+| [RBF SVM](../eeg_ecg_study/Phase6_ML/scripts/phase6d_svm_final.py) | C was 0.1, 1, 10 or 100. Gamma was `scale`, 0.01 or 0.1. |
+| [Random Forest](../eeg_ecg_study/Phase6_ML/scripts/phase6e_rf_final.py) | 300 bootstrap trees, square-root feature sampling and seed 2026. Maximum depth was unrestricted, 5 or 10. Minimum leaf size was 1, 2 or 4. |
+| [kNN](../eeg_ecg_study/Phase6_ML/scripts/phase6f_knn_final.py) | Euclidean distance with 3, 5, 7, 9 or 11 neighbours and uniform or distance weights. |
 
-## Uncertainty
+For SVM and kNN, the scaler was fitted separately on each training split, including the final outer refit. **Random Forest used unscaled inputs.** This was a departure from the general standardisation rule in Phase 4D.
 
-Average class recalls for balanced accuracy and class F1 values for macro-F1 within participant. Give each participant equal weight. Subtract each unimodal score from fusion within participant. The [6G and 6H records](../eeg_ecg_study/results/support/) specify 10,000 participant percentile resamples, seed 2026. Contrast intervals resample paired differences. The 95% intervals are pointwise.
+## Participant scores and uncertainty
 
-Two-sided Wilcoxon signed-rank tests use differences rounded to 12 decimals for ranks and zero detection only, discard zeros, use automatic method selection and no continuity correction. Holm adjusts the 12 tests per experiment (three models × two metrics × two comparators). The test concerns signed ranks, whereas the intervals summarize means. There is no planned primary EEG versus cardiac test.
+I calculated balanced accuracy as the mean of the two class recalls and macro-F1 as the mean of the two class F1 scores. I averaged each metric across participants with equal weight. For each participant, I subtracted the EEG-only score and the cardiac-only score separately from the combined score. Positive differences favour fusion.
+
+The [analysis records](../eeg_ecg_study/results/support/) specify 10,000 participant bootstrap resamples with seed 2026. For each contrast, the bootstrap resampled the paired differences. The reported 95% percentile intervals apply to individual estimates.
+
+For the two-sided Wilcoxon signed-rank tests, the code rounds differences to 12 decimal places when identifying zeros and assigning ranks. It drops zeros, uses automatic method selection and applies no continuity correction. The mean differences and bootstrap intervals use unrounded values.
+
+I applied Holm correction separately within each experiment. Each family contained 12 comparisons across three classifiers, two metrics and two single-signal baselines. A direct EEG versus cardiac test was outside the primary analysis.

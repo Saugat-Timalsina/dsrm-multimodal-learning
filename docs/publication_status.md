@@ -1,5 +1,9 @@
-# Publication status as of December 3, 2026
+# Publication plans
 
-This is a private faculty review package. The proposed first venue is the Journal of Educational Data Mining (JEDM). The Journal of Learning Analytics (JLA) is a sequential backup. Neither venue has endorsed this work. No completed peer review, submission approval or acceptance is claimed.
+As of 3 December 2026, I have completed the EEG and cardiac comparison and am seeking feedback on the scope of a paper. My proposed first choice is the *Journal of Educational Data Mining*. I would consider the *Journal of Learning Analytics* if the first venue is unsuitable.
 
-Before submission, confirm authorship and contributions, ethics requirements for secondary data, prior dissemination and overlap, current venue policies, anonymization, citation checks, availability terms and [AI disclosure](ai_assistance.md). Faculty review is pending. See the [handoff](PROFESSOR_VEKSLER_HANDOFF.md).
+The repository contains research materials for discussion with Professor Veksler. I have no journal acceptance or completed peer review to report.
+
+Before submission, I need to settle authorship, check any overlap with earlier presentations, and confirm the requirements for secondary data use, anonymisation, code access and [AI disclosure](ai_assistance.md).
+
+[Questions for Professor Veksler](PROFESSOR_VEKSLER_HANDOFF.md) · [Publications and presentations](../publications/)

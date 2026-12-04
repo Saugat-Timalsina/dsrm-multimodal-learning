@@ -1,6 +1,6 @@
 # EEG and cardiac condition classification
 
-Read the [protocol history](protocols/) and [methods](../docs/methodology.md) before interpreting the labels. The historical folders preserve script names. Results are grouped by evidential role.
+I kept the original script names so that the analysis can be followed from cohort selection through reporting. The [protocol history](protocols/) explains what changed between V1 and V2. The [methods](../docs/methodology.md) describe the final analysis.
 
 | Stage | Where to inspect | Role |
 |---|---|---|
@@ -11,4 +11,4 @@ Read the [protocol history](protocols/) and [methods](../docs/methodology.md) be
 | Inference | [Metrics](Phase6_ML/scripts/phase6g_metrics.py), [contrasts](Phase6_ML/scripts/phase6h_modality_inference.py), [reporting](Phase6_ML/scripts/phase6i_primary_reporting.py) | Participant summaries, paired tests and frozen primary outputs |
 | Evidence | [Primary tables and figures](results/primary/), [combined panels](results/presentation/), [secondary pooled results](results/secondary_pooled/) | Tables A, B and C give cohorts, performance and contrasts. Presentation panels re-express primary results. |
 
-The V1 archive manifest describes superseded inputs. Historical paths and references to withheld files remain in frozen records. The V2 feature CSVs and predictions are available only in the source workspace under the custodian’s control. Use the [read-only guide](../reproducibility/) first. Some historical scripts create directories even on import.
+The V1 archive manifest describes superseded inputs. Historical paths and references to withheld files remain in frozen records. I keep the individual V2 feature rows and predictions outside GitHub. Use the [read-only guide](../reproducibility/) first. Some historical scripts create directories even on import.
