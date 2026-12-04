@@ -1,0 +1,105 @@
+{
+  "phase": "6H \u2014 Prespecified Modality Inference",
+  "gate": "PASS",
+  "input_participant_metrics_sha256": "1c6d746f494917d57f61fb63f86898dc5905e79717345f8e0309dc1eaabb048a",
+  "experiments": [
+    2,
+    3
+  ],
+  "models": [
+    "SVM",
+    "Random Forest",
+    "kNN"
+  ],
+  "metrics": [
+    "balanced_accuracy",
+    "macro_f1"
+  ],
+  "prespecified_contrasts": [
+    "EEG+ECG_minus_EEG",
+    "EEG+ECG_minus_ECG"
+  ],
+  "contrast_direction": "positive means EEG+ECG has higher participant-level metric than comparator",
+  "paired_bootstrap": {
+    "method": "percentile bootstrap of participant-paired differences",
+    "confidence_level": 0.95,
+    "resamples": 10000,
+    "seed": 2026,
+    "rng": "fresh numpy.random.default_rng(seed=2026) for each contrast",
+    "numpy_percentile_method": "linear"
+  },
+  "wilcoxon": {
+    "test": "two-sided Wilcoxon signed-rank",
+    "zero_method": "wilcox",
+    "continuity_correction": false,
+    "method": "auto",
+    "difference_rounding_decimals": 12,
+    "rounding_scope": "Wilcoxon ranking and zero detection only; unrounded differences used for effect sizes and bootstrap CIs"
+  },
+  "multiplicity": {
+    "method": "Holm",
+    "family": "12 planned tests within each experiment",
+    "alpha": 0.05
+  },
+  "model_ranking_performed": false,
+  "eeg_vs_ecg_primary_test_performed": false,
+  "started_utc": "2026-09-26T01:00:24.539140+00:00",
+  "finished_utc": "2026-09-26T01:00:24.729205+00:00",
+  "elapsed_seconds": 0.18989239999791607,
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scipy": "1.17.1"
+  },
+  "checks": [
+    {
+      "name": "Phase 6G input contains exactly 387 participant-level metric rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Input contains only frozen Experiments 2/3, models, and modalities",
+      "status": "PASS"
+    },
+    {
+      "name": "Participant sets align exactly across EEG, ECG, and EEG+ECG",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 516 participant-paired difference rows produced",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 24 prespecified contrast-summary rows produced",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 12 inferential tests are present per experiment",
+      "status": "PASS"
+    },
+    {
+      "name": "Only EEG+ECG-minus-EEG and EEG+ECG-minus-ECG contrasts were tested",
+      "status": "PASS"
+    },
+    {
+      "name": "Every contrast uses the correct participant N",
+      "status": "PASS"
+    },
+    {
+      "name": "Paired mean differences and 95% bootstrap CIs are finite and within [-1,1]",
+      "status": "PASS"
+    },
+    {
+      "name": "Wilcoxon raw and Holm-adjusted p-values are finite and within [0,1]",
+      "status": "PASS"
+    },
+    {
+      "name": "Holm-adjusted p-values are never smaller than their unadjusted p-values",
+      "status": "PASS"
+    },
+    {
+      "name": "No EEG-versus-ECG primary hypothesis test was performed",
+      "status": "PASS"
+    }
+  ]
+}

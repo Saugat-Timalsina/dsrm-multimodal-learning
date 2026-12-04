@@ -1,0 +1,116 @@
+{
+  "phase": "Phase 5 — Local Data Pipeline Implementation",
+  "artifact": "EEG feature-extraction specification",
+  "status": "VERIFIED ON SINGLE TEST TRIAL — FROZEN FOR BULK EXTRACTION",
+  "source": {
+    "type": "uniform non-derivative released EEG BDF",
+    "path_rule": "<experiment>/<participant>/<session>/eeg/<participant>_<session>_task-<stimulus>_eeg.bdf",
+    "verified_trials": 466,
+    "verified_sampling_rate_hz": 128.0,
+    "verified_channel_count": 64,
+    "source_consistency_rule": "Use this source type for every Experiment 2 and Experiment 3 trial; do not mix derivative and non-derivative EEG sources."
+  },
+  "window": {
+    "length_s": 120.0,
+    "placement": "center_of_common_usable_interval",
+    "interval_convention": "[start, end)",
+    "overlap_between_ml_observations": false
+  },
+  "bands_hz": {
+    "theta": [
+      4.0,
+      8.0
+    ],
+    "alpha": [
+      8.0,
+      13.0
+    ],
+    "beta": [
+      13.0,
+      30.0
+    ],
+    "interval_convention": {
+      "theta": "[4, 8)",
+      "alpha": "[8, 13)",
+      "beta": "[13, 30]"
+    }
+  },
+  "psd": {
+    "method": "Welch",
+    "window": "hann",
+    "segment_length_samples": 512,
+    "segment_length_s": 4.0,
+    "overlap_samples": 256,
+    "overlap_fraction": 0.5,
+    "nfft": 512,
+    "detrend": "constant",
+    "scaling": "density",
+    "average": "mean"
+  },
+  "band_power": {
+    "integration": "trapezoidal integration of Welch PSD within each frozen frequency band",
+    "transformation": "log10",
+    "order": "compute channel-level log10 band power first, then average channels within each frozen scalp region",
+    "nonpositive_power_handling": "FAIL QC; do not silently add an arbitrary constant",
+    "input_unit": "volts from MNE get_data()",
+    "integrated_power_unit": "V^2"
+  },
+  "additional_preprocessing": {
+    "extra_bandpass_filter": false,
+    "extra_notch_filter": false,
+    "rereference": false,
+    "artifact_component_removal": false,
+    "reason": "Primary features use only 4-30 Hz spectral power. The Phase 5 pipeline uses one simple, transparent, uniform procedure rather than attempting to reproduce the unavailable derivative preprocessing for one trial."
+  },
+  "features": {
+    "regions": [
+      "frontal",
+      "central",
+      "parietal",
+      "occipital"
+    ],
+    "bands": [
+      "theta",
+      "alpha",
+      "beta"
+    ],
+    "n_features": 12,
+    "feature_order": [
+      "eeg_theta_frontal_log10_power",
+      "eeg_theta_central_log10_power",
+      "eeg_theta_parietal_log10_power",
+      "eeg_theta_occipital_log10_power",
+      "eeg_alpha_frontal_log10_power",
+      "eeg_alpha_central_log10_power",
+      "eeg_alpha_parietal_log10_power",
+      "eeg_alpha_occipital_log10_power",
+      "eeg_beta_frontal_log10_power",
+      "eeg_beta_central_log10_power",
+      "eeg_beta_parietal_log10_power",
+      "eeg_beta_occipital_log10_power"
+    ]
+  },
+  "qc": {
+    "require_finite_samples": true,
+    "require_finite_psd": true,
+    "require_positive_band_power": true,
+    "require_all_12_features_finite": true,
+    "silent_drop": false,
+    "imputation": false
+  },
+  "evidence_label": "IMPLEMENTATION DECISION",
+  "single_trial_validation": {
+    "experiment": 2,
+    "participant_id": "sub-01",
+    "session": "ses-01",
+    "stimulus": "stim01",
+    "eeg_features_finite": 12,
+    "ecg_features_finite": 3,
+    "eeg_samples": 15360,
+    "hr_samples": 15360,
+    "welch_frequency_resolution_hz": 0.25,
+    "rr_valid_count": 101,
+    "rr_invalid_count": 0,
+    "status": "PASS"
+  }
+}

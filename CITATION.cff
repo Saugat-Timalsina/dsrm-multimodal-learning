@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite this research software with the exact Git commit used. Cite the BBBD data separately."
+type: software
+title: "Design and Evaluation of a Design Science-Based Multimodal Adaptive Learning Framework Using Physiological Signals and Learning Behaviour Data"
+authors:
+  - family-names: Timalsina
+    given-names: Saugat
+repository-code: "https://github.com/Saugat-Timalsina/dsrm-multimodal-learning"
+references:
+  - type: dataset
+    title: "The Brain, Body, and Behavior Dataset (BBBD): Multimodal Recordings during Educational Videos"
+    version: "1.1"
+    doi: "10.5281/zenodo.22968459"
+    authors:
+      - {family-names: Madsen, given-names: Jens}
+      - {family-names: Kuppa, given-names: Nikhil}
+      - {family-names: Parra, given-names: Lucas}

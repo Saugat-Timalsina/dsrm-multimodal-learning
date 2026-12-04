@@ -1,0 +1,6 @@
+{
+  "fixture:example": {
+    "path": "examples/assumptions.json",
+    "sha256": "d2201b5cca61f2e00ca7e9671ac529dca379f3fe46ef9fc470961c7349919722"
+  }
+}

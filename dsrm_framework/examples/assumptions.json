@@ -1,0 +1,11 @@
+{
+  "description": "Invented device readings in arbitrary units, one shared ideal clock, exact timestamps, all samples observed. No empirical calibration.",
+  "left": [
+    2,
+    6
+  ],
+  "right": [
+    7,
+    11
+  ]
+}

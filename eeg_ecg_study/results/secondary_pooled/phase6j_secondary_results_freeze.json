@@ -1,0 +1,142 @@
+{
+  "phase": "6J \u2014 Secondary Pooled Robustness Results Freeze",
+  "gate": "PASS",
+  "freeze_status": "SECONDARY POOLED RESULTS FROZEN",
+  "secondary_analysis": true,
+  "primary_results_remain_controlling": true,
+  "primary_results_reported_separately": true,
+  "pooled_grouping": "43 experiment-qualified participant groups",
+  "unique_person_N_claimed": false,
+  "cross_experiment_identity_status": "UNRESOLVED_FROM_AVAILABLE_RECORD",
+  "cross_experiment_identity_limitation": "Matching raw participant IDs appear in both experiments, but available records do not establish whether they denote the same or different people. Potential same-person leakage across experiment-qualified groups cannot be ruled out.",
+  "interpretation_scope": "Secondary robustness to combining heterogeneous BBBD Experiment 2 and Experiment 3 protocols only. Does not replace the separate primary analyses.",
+  "construct_validity_boundary": "Attend/Distract is an experimental-condition label. Fixed Attend-to-Distract order is inseparable from session order, repeated exposure/habituation, and the concurrent subtraction task.",
+  "dsrm_boundary": "Offline archival-data classification evaluates component feasibility and modality contribution only; it does not validate a real-time closed-loop adaptive-learning system.",
+  "model_ranking_performed": false,
+  "input_hashes": {
+    "primary_freeze": "e9127a39d178a84a36fb61c18dd74adc754f20bcae9d52d0a9a52b4abf4f5214",
+    "pooled_input": "29064d0c1bfa196c8a1a5d5913b0bf4c7418b408f4a032506b80a040db0f8289",
+    "performance_summary": "550c262e8813063e94b7c15b10b1d08ef8be517162e240e9ff913f832a3d6a16",
+    "metrics_manifest": "1d6c2a5d7998d403b319962cddce2412fa9e4757f12c29216c3b29a8b02b1bcf",
+    "modality_contrasts": "258d0a000fab3c88767021e443b422ab2aed348ef3e2e68e7a0f1f33f152d968",
+    "inference_manifest": "24cad4430553c142916fd0f4e95c18d26e785ba2e85e94abf36f59bf84ce405f"
+  },
+  "table_outputs": [
+    "phase6j_table_A_pooled_data.csv",
+    "phase6j_table_B_pooled_performance.csv",
+    "phase6j_table_C_pooled_modality_contrasts.csv"
+  ],
+  "figure_outputs": [
+    "phase6j_figure1_pooled_balanced_accuracy.png",
+    "phase6j_figure1_pooled_balanced_accuracy.pdf",
+    "phase6j_figure2_pooled_macro_f1.png",
+    "phase6j_figure2_pooled_macro_f1.pdf"
+  ],
+  "output_hashes": {
+    "phase6j_table_A_pooled_data.csv": "0d96bdfd6479dca4dcce123d096ec2421c1582796133285035d43b9a49742d1e",
+    "phase6j_table_B_pooled_performance.csv": "f9931184a7ffe4941c7141d5a96cdd599ede689c8ad06a0c658c9ae7cc53e4f0",
+    "phase6j_table_C_pooled_modality_contrasts.csv": "0a315d1abfa53dd7c7f5b9e659d26ea11b139284da415bfd165e8d5118a7a4e1",
+    "phase6j_figure1_pooled_balanced_accuracy.png": "0804b5ed33bbe714756e6937083e67f112bf184a64c0d6dab466ae8939e7e28e",
+    "phase6j_figure1_pooled_balanced_accuracy.pdf": "e255b7e526da16921f4c28dad4ba343092dce7a869eb6289cbaed993c6845d9e",
+    "phase6j_figure2_pooled_macro_f1.png": "8a5694263888da082ae3ed75f613b2e4d06fc9687e20453d25a14100806ef874",
+    "phase6j_figure2_pooled_macro_f1.pdf": "09b4a68f354a147135f1314627efb2f4e2163c0e1685e9165d9bb10ec4e99edd"
+  },
+  "reporting_rules": {
+    "table_A": "pooled rows, class balance, experiment-qualified group count, feature dimensions, and unresolved cross-experiment identity note",
+    "table_B": "participant-group mean balanced accuracy and macro-F1 with 95% participant-group bootstrap CIs for every model \u00d7 modality",
+    "table_C": "EEG+ECG-minus-EEG and EEG+ECG-minus-ECG paired effects, paired 95% CIs, Wilcoxon statistic/raw p, and Holm-adjusted p",
+    "figures": "point-and-CI plots for pooled balanced accuracy and macro-F1 by modality and model",
+    "interpretation_boundary": "Secondary pooled robustness only; no pure-attention, cognitive-load, real-time adaptation, learning-outcome, or universal model-ranking claim"
+  },
+  "started_utc": "2026-09-27T01:33:14.295705+00:00",
+  "finished_utc": "2026-09-27T01:33:15.712704+00:00",
+  "elapsed_seconds": 1.4161331999930553,
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2"
+  },
+  "checks": [
+    {
+      "name": "Phase 6I primary-results freeze gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Primary results remain marked PRIMARY RESULTS FROZEN",
+      "status": "PASS"
+    },
+    {
+      "name": "Primary freeze remains separate from pooled analysis",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 6J-5 pooled metrics gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 6J-6 pooled inference gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Locked pooled SHA-256 matches",
+      "status": "PASS"
+    },
+    {
+      "name": "Pooled data contains exactly 464 rows and 43 qualified groups",
+      "status": "PASS"
+    },
+    {
+      "name": "Pooled class balance is exactly 232 Attend and 232 Distract",
+      "status": "PASS"
+    },
+    {
+      "name": "Pooled source rows are exactly 250 Exp2 and 214 Exp3",
+      "status": "PASS"
+    },
+    {
+      "name": "Performance reporting contains exactly 9 model-modality rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Contrast reporting contains exactly 12 prespecified tests",
+      "status": "PASS"
+    },
+    {
+      "name": "Every reporting row uses 43 experiment-qualified groups",
+      "status": "PASS"
+    },
+    {
+      "name": "Performance means and 95% CIs are finite and within [0,1]",
+      "status": "PASS"
+    },
+    {
+      "name": "Every performance mean lies inside its reported 95% CI",
+      "status": "PASS"
+    },
+    {
+      "name": "Contrast p-values are finite and within [0,1]",
+      "status": "PASS"
+    },
+    {
+      "name": "Holm rejection flags match adjusted alpha 0.05",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-experiment identity remains explicitly unresolved",
+      "status": "PASS"
+    },
+    {
+      "name": "All three pooled Tables A-C were generated",
+      "status": "PASS"
+    },
+    {
+      "name": "Both pooled point-and-CI figures were generated in PNG and PDF",
+      "status": "PASS"
+    },
+    {
+      "name": "No model-ranking output was generated",
+      "status": "PASS"
+    }
+  ]
+}

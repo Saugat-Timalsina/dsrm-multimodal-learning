@@ -1,0 +1,139 @@
+{
+  "phase": "6I \u2014 Primary Results Reporting Freeze",
+  "gate": "PASS",
+  "freeze_status": "PRIMARY RESULTS FROZEN",
+  "experiments_reported_separately": true,
+  "secondary_pooled_analysis_performed": false,
+  "model_ranking_performed": false,
+  "input_hashes": {
+    "freeze_manifest": "94d21acc379ea5f70e87ac70878768857a882aa2862874d4069074f142f642e3",
+    "performance_summary": "3bf9819a54c2ef040ab7acf803caeb83b6741a190fac7fbbaafd20f2259eb6e0",
+    "modality_contrasts": "f8d1f18faac089526956c7d752c723c75fc0aa89ba4aaf42ecd513f8c788c651",
+    "phase6g_manifest": "fb215ab20107eab1f1b106f9acfb36d4dc2854677caadd05ccbd92d54e996051",
+    "phase6h_manifest": "58c8473530518bdd355aae6ccdd9756a882b1b73f94ff83b8a98e9d749d974a8"
+  },
+  "table_outputs": [
+    "phase6i_table_A_exp2_data.csv",
+    "phase6i_table_B_exp2_performance.csv",
+    "phase6i_table_C_exp2_modality_contrasts.csv",
+    "phase6i_table_A_exp3_data.csv",
+    "phase6i_table_B_exp3_performance.csv",
+    "phase6i_table_C_exp3_modality_contrasts.csv"
+  ],
+  "figure_outputs": [
+    "phase6i_figure1_exp2_balanced_accuracy.png",
+    "phase6i_figure1_exp2_balanced_accuracy.pdf",
+    "phase6i_figure2_exp2_macro_f1.png",
+    "phase6i_figure2_exp2_macro_f1.pdf",
+    "phase6i_figure1_exp3_balanced_accuracy.png",
+    "phase6i_figure1_exp3_balanced_accuracy.pdf",
+    "phase6i_figure2_exp3_macro_f1.png",
+    "phase6i_figure2_exp3_macro_f1.pdf"
+  ],
+  "output_hashes": {
+    "phase6i_table_A_exp2_data.csv": "e5e30652833a19d3e939b372444ecdb67b73a24803d6b4bed42bdf36dd02a8b0",
+    "phase6i_table_B_exp2_performance.csv": "a6b7cfe5f4b38c8b00fc18a7fb2b57ef07a45e92385d14b9eb705e7e9e5b85e8",
+    "phase6i_table_C_exp2_modality_contrasts.csv": "76a56b803a243638d295ba7590c13f4c1d95dbe0413add461e557da112e5f23c",
+    "phase6i_figure1_exp2_balanced_accuracy.png": "5dc368542e343e36b655c0a20569c6e9a5ffdb0c1fe373ad87fb6d8509beae6f",
+    "phase6i_figure1_exp2_balanced_accuracy.pdf": "31fdd113706889bc0aff850a0a486e321cc1cbb6ba8dcc16b1b1e2fd428e2ce0",
+    "phase6i_figure2_exp2_macro_f1.png": "b3d63acffccc1cf700c9235012c9ef42971f19e559facb79dab7642f9068f13d",
+    "phase6i_figure2_exp2_macro_f1.pdf": "7f1af3b45a1f57765b7ca1337857626cec268d674b1d56896601da13e89efc3f",
+    "phase6i_table_A_exp3_data.csv": "ae18e47f7a9bfe60570868cf58e341762d6cb99e6e6cc3408137f8eed485b072",
+    "phase6i_table_B_exp3_performance.csv": "b911d9a7fb6ed942175c1f39a599fe6e254bee4df76c6505b52a26f63d84285e",
+    "phase6i_table_C_exp3_modality_contrasts.csv": "04cd1b0813ef47fe74c0127fd79401d8d08c0282e5e2beca6babb862b6f80801",
+    "phase6i_figure1_exp3_balanced_accuracy.png": "002d1bf2cea3401270f0f189620fa3293ad0aa46612f4d24f424d8fbedadbd1d",
+    "phase6i_figure1_exp3_balanced_accuracy.pdf": "7aa0d3904477ada1652863673578cb6fde7ef1dcc5ced1dcbb640281082abccc",
+    "phase6i_figure2_exp3_macro_f1.png": "99fcebbffe90a2a6ad368000e88d6fc7994495da5ba58250cbc036ecb302d6da",
+    "phase6i_figure2_exp3_macro_f1.pdf": "9761e1155fc36b75c8368b677b8b6b9341fc440f6ffe0eb8268b80abc8ee1ba9"
+  },
+  "reporting_rules": {
+    "table_A": "participant N, row count, class balance, feature dimensionality, V2 amendment note",
+    "table_B": "participant-mean balanced accuracy and macro-F1 with 95% participant-bootstrap CIs for every model \u00d7 modality",
+    "table_C": "EEG+ECG-minus-EEG and EEG+ECG-minus-ECG paired effects, paired 95% CIs, Wilcoxon statistic/raw p, Holm-adjusted p",
+    "figures": "point-and-CI plots for balanced accuracy and macro-F1 by modality and model, separately by experiment",
+    "interpretation_boundary": "Attend/Distract is an experimental-condition label; no cognitive-load, real-time adaptation, learning-outcome, or universal model-ranking claim"
+  },
+  "started_utc": "2026-09-26T01:13:36.572197+00:00",
+  "finished_utc": "2026-09-26T01:13:38.629069+00:00",
+  "elapsed_seconds": 2.0564687000005506,
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2"
+  },
+  "checks": [
+    {
+      "name": "Phase 6G gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 6H gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 6G contains exactly 18 performance rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 6H contains exactly 24 contrast rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Each experiment has 9 performance rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Each experiment has 12 contrast rows",
+      "status": "PASS"
+    },
+    {
+      "name": "All reporting rows use the correct participant N",
+      "status": "PASS"
+    },
+    {
+      "name": "Performance table contains only frozen models and modalities",
+      "status": "PASS"
+    },
+    {
+      "name": "Contrast table contains only frozen models, metrics, and contrasts",
+      "status": "PASS"
+    },
+    {
+      "name": "Performance means and CIs are finite and within [0,1]",
+      "status": "PASS"
+    },
+    {
+      "name": "Performance means lie within their reported 95% CIs",
+      "status": "PASS"
+    },
+    {
+      "name": "Contrast p-values are finite and within [0,1]",
+      "status": "PASS"
+    },
+    {
+      "name": "Holm rejection flags match adjusted alpha 0.05",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 5 V2 freeze matches final Exp2/Exp3 row sets",
+      "status": "PASS"
+    },
+    {
+      "name": "All six experiment-specific Tables A-C were generated",
+      "status": "PASS"
+    },
+    {
+      "name": "All four experiment-specific point-and-CI figures were generated in PNG and PDF",
+      "status": "PASS"
+    },
+    {
+      "name": "No pooled Experiment 2+3 analysis was performed in Phase 6I",
+      "status": "PASS"
+    },
+    {
+      "name": "No model-ranking output was generated",
+      "status": "PASS"
+    }
+  ]
+}

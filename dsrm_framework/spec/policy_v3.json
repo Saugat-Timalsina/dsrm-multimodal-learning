@@ -1,0 +1,54 @@
+{
+  "all_selected_modalities_required": true,
+  "allowed_features": [
+    "mean"
+  ],
+  "archival_configurations": [
+    "EEG",
+    "ECG",
+    "EEG_ECG"
+  ],
+  "archival_features": [
+    "historical_tokens"
+  ],
+  "configuration_versions": [
+    "1",
+    "2"
+  ],
+  "hashing": "sha256 canonical JSON UTF-8 sorted keys compact separators; no nonfinite numbers; own hash excluded; envelope separate",
+  "mapping_parameters_act_on": "coordinates normalized to seconds; offsets and output bounds in common seconds",
+  "membership": "include iff t-u>=a and t+u<b; exclude iff t+u<a or t-u>=b; else ambiguous",
+  "no_automatic_fallback": true,
+  "no_partial_mean": true,
+  "precedence": [
+    "schema/integrity/identity/unsupported REJECT",
+    "valid request insufficient evidence ABSTAIN",
+    "permitted archival/bookkeeping RESTRICT",
+    "supported synthetic ACCEPT"
+  ],
+  "predicate_id": "synthetic:finite_observation:v1",
+  "profiles": {
+    "archival_inspection": [
+      "archival_inspect"
+    ],
+    "synthetic_demo": [
+      "mean",
+      "support",
+      "assemble",
+      "map",
+      "membership",
+      "roundtrip"
+    ]
+  },
+  "purposes": {
+    "archival_inspection": [
+      "compatibility_inspection"
+    ],
+    "synthetic_demo": [
+      "software_demonstration"
+    ]
+  },
+  "real_tolerance": null,
+  "version": "3",
+  "version_changes": "new declared transform/config hash, lineage retained; never silent change"
+}

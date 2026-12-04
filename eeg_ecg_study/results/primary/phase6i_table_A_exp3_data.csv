@@ -1,0 +1,2 @@
+experiment,participant_n,row_count,attend_rows,distract_rows,eeg_feature_count,ecg_feature_count,fusion_feature_count,target,v2_amendment_note
+3,18,214,107,107,12,3,15,Attend vs. Distract experimental condition,sub-17 Stim-02 excluded from both Attend and Distract to preserve matched stimulus/condition balance after one derivative EEG file was found missing.

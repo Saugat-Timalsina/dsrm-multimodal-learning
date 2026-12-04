@@ -1,0 +1,136 @@
+{
+  "phase": "Phase 5 — Local Data Pipeline Implementation",
+  "dataset_root": "../data",
+  "sampling_rates_hz": {
+    "eeg_released": 128.0,
+    "heartrate_released": 128.0
+  },
+  "alignment_check": {
+    "participant_selection": "first_and_last_frozen_participant",
+    "session_selection": "all_discovered_sessions",
+    "stimulus_selection": "first_and_last_available_trial_per_session",
+    "window_length_s": 120.0,
+    "status": "UNRESOLVED"
+  },
+  "experiments": {
+    "2": {
+      "folder": "experiment2",
+      "frozen_n": 25,
+      "expected_videos_per_condition": 5,
+      "expected_feature_rows": 250,
+      "frozen_participants": [
+        "sub-01",
+        "sub-02",
+        "sub-03",
+        "sub-05",
+        "sub-06",
+        "sub-07",
+        "sub-09",
+        "sub-12",
+        "sub-13",
+        "sub-14",
+        "sub-15",
+        "sub-16",
+        "sub-18",
+        "sub-19",
+        "sub-20",
+        "sub-21",
+        "sub-25",
+        "sub-29",
+        "sub-30",
+        "sub-31",
+        "sub-32",
+        "sub-33",
+        "sub-34",
+        "sub-35",
+        "sub-36"
+      ]
+    },
+    "3": {
+      "folder": "experiment3",
+      "frozen_n": 18,
+      "expected_videos_per_condition": 6,
+      "expected_feature_rows": 216,
+      "frozen_participants": [
+        "sub-02",
+        "sub-04",
+        "sub-06",
+        "sub-07",
+        "sub-09",
+        "sub-13",
+        "sub-17",
+        "sub-18",
+        "sub-19",
+        "sub-21",
+        "sub-22",
+        "sub-23",
+        "sub-24",
+        "sub-25",
+        "sub-26",
+        "sub-27",
+        "sub-29",
+        "sub-31"
+      ]
+    }
+  },
+  "target": "Attentive vs. Distracted experimental condition",
+  "window": {
+    "length_s": 120.0,
+    "placement": "center_of_common_usable_interval",
+    "overlap": false
+  },
+  "eeg": {
+    "bands_hz": {
+      "theta": [
+        4,
+        8
+      ],
+      "alpha": [
+        8,
+        13
+      ],
+      "beta": [
+        13,
+        30
+      ]
+    },
+    "spatial_regions": [
+      "frontal",
+      "central",
+      "parietal",
+      "occipital"
+    ],
+    "n_features": 12,
+    "channel_region_mapping_status": "VERIFIED FROM LOCAL FILE + IMPLEMENTATION DECISION",
+    "channel_region_mapping_file": "config/eeg_channel_region_mapping.json"
+  },
+  "ecg": {
+    "features": [
+      "mean_hr",
+      "rmssd",
+      "sdnn"
+    ],
+    "n_features": 3,
+    "rr_qc_rule_status": "VERIFIED FROM LOCAL FILE + IMPLEMENTATION DECISION — FROZEN",
+    "rr_qc_rule_file": "config/rr_qc_rule.json",
+    "feature_units": {
+      "mean_hr": "beats_per_minute",
+      "rmssd": "milliseconds",
+      "sdnn": "milliseconds"
+    }
+  },
+  "fusion": {
+    "method": "early_feature_level_concatenation",
+    "n_features": 15
+  },
+  "evidence_labels": [
+    "VERIFIED FROM LOCAL FILE",
+    "IMPLEMENTATION DECISION",
+    "UNRESOLVED"
+  ],
+  "eeg_source": {
+    "type": "uniform non-derivative released EEG BDF",
+    "status": "VERIFIED 466/466 — FROZEN",
+    "reason": "One Experiment 3 derivative EEG is absent; all 466 non-derivative BDFs were verified readable and using one uniform source avoids mixing preprocessing sources."
+  }
+}

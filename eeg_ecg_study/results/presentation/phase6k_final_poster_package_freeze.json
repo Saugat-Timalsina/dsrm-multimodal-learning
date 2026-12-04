@@ -1,0 +1,126 @@
+{
+  "phase": "6K-5 \u2014 Final Poster-Ready Package Freeze",
+  "gate": "PASS",
+  "freeze_status": "PHASE 6K POSTER-READY PACKAGE FROZEN",
+  "phase_6_complete": true,
+  "primary_results_control": true,
+  "pooled_results_role": "secondary robustness only",
+  "primary_holm_rejections": 0,
+  "secondary_pooled_holm_rejections": 2,
+  "model_fitting_performed": false,
+  "metric_recomputation_performed": false,
+  "model_ranking_performed": false,
+  "scientific_result_changed": false,
+  "poster_figures_are_presentational": true,
+  "output_hashes": {
+    "phase6k_exp2_primary_modality_effects.pdf": "c29a2b529e4a4653ec5a003c3442468af54c52f30af2c5d75c698a07ffd6e432",
+    "phase6k_exp2_primary_modality_effects.png": "6ff79a2f625fa047f30724eda4a1e899313e2ad2379cc6cbf70b068d60f4d9a6",
+    "phase6k_exp3_primary_modality_effects.pdf": "be4c9a5a8c37d50d156900e297c57fdec18606856c64129d8266536c6e3c5f65",
+    "phase6k_exp3_primary_modality_effects.png": "eb3c3d1acd6fd15e23a9732599ed58e4d01f98d21615a4440098cd244ec4de98",
+    "phase6k_final_poster_ready_content.md": "4ab85f00875e4ed1274eee5ca0dee0a7f4a6a204253f190f1de1ddd32fbd816a",
+    "phase6k_interpretation_decision_table.csv": "deb7e7d429092e12a363de63e10096f82522dd901e7baf77f643be0a9fa72d91",
+    "phase6k_poster_conclusion.txt": "ba2453114e423ff8c0d3f90f4ef672873ac04b8a29d6ce4f7d7e6e56e798723a",
+    "phase6k_poster_dsrm_implications.txt": "12b3a0da47404e003385e54f9dfccc2087ee5c32137667319153ab95040ffdb6",
+    "phase6k_poster_key_findings.txt": "053968d736c2d66c2d349a1f600f45f3083bb9145ec7bd6321d625120d6f3787",
+    "phase6k_poster_limitations.txt": "efcbf5fbfa0e07d04b11c9ef11b3ac138bfa19b1aff68c613a6401fa438c9fba",
+    "phase6k_poster_methods_draft.txt": "cab236ebaa1b57e919a556a06da0c5e58f2d1948b8977f1cdd4c79389ea7dd0a",
+    "phase6k_poster_results_interpretation.txt": "610bc1ebebc2d71b89964b82069346820f709ba8660f1dc0b3079c588c9c59e0",
+    "phase6k_primary_contrasts_digest.csv": "b0757cc0e498d8b910f78bd93e059b2baefcd8545bcd218cb6b02fa27567eb9a",
+    "phase6k_primary_performance_4panel.pdf": "a2376fae47c27c1f6f2d264ad162915af8b8315c9d90a3cdac065b6d685a0502",
+    "phase6k_primary_performance_4panel.png": "982657a074dc816628fe6c70c0b2a35297ce38fb1fc49f72cd09f4c091cafd78",
+    "phase6k_primary_performance_digest.csv": "57b876abdbecbfd28825100dc74d589aebe0a2cec3638b3dbf2511fdf17d1bb5",
+    "phase6k_secondary_contrasts_digest.csv": "0a315d1abfa53dd7c7f5b9e659d26ea11b139284da415bfd165e8d5118a7a4e1",
+    "phase6k_secondary_performance_digest.csv": "f9931184a7ffe4941c7141d5a96cdd599ede689c8ad06a0c658c9ae7cc53e4f0"
+  },
+  "started_utc": "2026-09-27T02:03:21.531431+00:00",
+  "finished_utc": "2026-09-27T02:03:28.594881+00:00",
+  "elapsed_seconds": 7.058891000051517,
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2"
+  },
+  "checks": [
+    {
+      "name": "Phase 6K-1 gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 6K-2 gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 6K-3 gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase 6K-4 gate is PASS",
+      "status": "PASS"
+    },
+    {
+      "name": "Scientific interpretation is finalized",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 18 primary performance rows preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 24 primary contrast rows preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 9 secondary performance rows preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 12 secondary contrast rows preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Primary Holm rejection count remains 0/24",
+      "status": "PASS"
+    },
+    {
+      "name": "Secondary pooled Holm rejection count remains 2/12",
+      "status": "PASS"
+    },
+    {
+      "name": "Secondary significant contrasts remain exactly the two SVM fusion-minus-ECG tests",
+      "status": "PASS"
+    },
+    {
+      "name": "All required poster text artifacts exist",
+      "status": "PASS"
+    },
+    {
+      "name": "All required poster figures exist in PNG/PDF",
+      "status": "PASS"
+    },
+    {
+      "name": "Methods retain experimental-condition construct boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "Limitations retain final Experiment 3 214-row amendment",
+      "status": "PASS"
+    },
+    {
+      "name": "Limitations retain fixed-order construct confounding",
+      "status": "PASS"
+    },
+    {
+      "name": "Conclusion does not claim general fusion superiority",
+      "status": "PASS"
+    },
+    {
+      "name": "Conclusion preserves real-time adaptation boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "Every frozen deliverable has a SHA-256 hash",
+      "status": "PASS"
+    }
+  ]
+}

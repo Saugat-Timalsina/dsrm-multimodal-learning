@@ -1,0 +1,167 @@
+{
+  "phase": "6D \u2014 Final SVM Analysis",
+  "gate": "PASS",
+  "seed_record": 2026,
+  "input_hashes": {
+    "exp2": "e9c05aded26efd92b06f4cf4501369860a16042ba0a3413f8f91d67142c7da48",
+    "exp3": "bb311bb7f2372e0a3244847222422c948c634064a5d464d635df4569ab7e34f1",
+    "manifest": "94d21acc379ea5f70e87ac70878768857a882aa2862874d4069074f142f642e3"
+  },
+  "expected_hashes": {
+    "exp2": "e9c05aded26efd92b06f4cf4501369860a16042ba0a3413f8f91d67142c7da48",
+    "exp3": "bb311bb7f2372e0a3244847222422c948c634064a5d464d635df4569ab7e34f1",
+    "manifest": "94d21acc379ea5f70e87ac70878768857a882aa2862874d4069074f142f642e3"
+  },
+  "model": {
+    "class": "sklearn.svm.SVC",
+    "kernel": "rbf",
+    "probability_calibration": false,
+    "grid": [
+      {
+        "C": 0.1,
+        "gamma": "scale"
+      },
+      {
+        "C": 0.1,
+        "gamma": 0.01
+      },
+      {
+        "C": 0.1,
+        "gamma": 0.1
+      },
+      {
+        "C": 1,
+        "gamma": "scale"
+      },
+      {
+        "C": 1,
+        "gamma": 0.01
+      },
+      {
+        "C": 1,
+        "gamma": 0.1
+      },
+      {
+        "C": 10,
+        "gamma": "scale"
+      },
+      {
+        "C": 10,
+        "gamma": 0.01
+      },
+      {
+        "C": 10,
+        "gamma": 0.1
+      },
+      {
+        "C": 100,
+        "gamma": "scale"
+      },
+      {
+        "C": 100,
+        "gamma": 0.01
+      },
+      {
+        "C": 100,
+        "gamma": 0.1
+      }
+    ],
+    "selection_rule": [
+      "highest mean inner-fold balanced accuracy",
+      "then highest mean inner-fold macro-F1",
+      "then first configuration in frozen grid order"
+    ],
+    "standardization": "StandardScaler fit on each inner-training fold for tuning; fresh StandardScaler fit on full outer-training data before outer testing"
+  },
+  "modalities": {
+    "EEG": [
+      "eeg_theta_frontal_log10_power",
+      "eeg_theta_central_log10_power",
+      "eeg_theta_parietal_log10_power",
+      "eeg_theta_occipital_log10_power",
+      "eeg_alpha_frontal_log10_power",
+      "eeg_alpha_central_log10_power",
+      "eeg_alpha_parietal_log10_power",
+      "eeg_alpha_occipital_log10_power",
+      "eeg_beta_frontal_log10_power",
+      "eeg_beta_central_log10_power",
+      "eeg_beta_parietal_log10_power",
+      "eeg_beta_occipital_log10_power"
+    ],
+    "ECG": [
+      "mean_hr",
+      "rmssd",
+      "sdnn"
+    ],
+    "EEG+ECG": [
+      "eeg_theta_frontal_log10_power",
+      "eeg_theta_central_log10_power",
+      "eeg_theta_parietal_log10_power",
+      "eeg_theta_occipital_log10_power",
+      "eeg_alpha_frontal_log10_power",
+      "eeg_alpha_central_log10_power",
+      "eeg_alpha_parietal_log10_power",
+      "eeg_alpha_occipital_log10_power",
+      "eeg_beta_frontal_log10_power",
+      "eeg_beta_central_log10_power",
+      "eeg_beta_parietal_log10_power",
+      "eeg_beta_occipital_log10_power",
+      "mean_hr",
+      "rmssd",
+      "sdnn"
+    ]
+  },
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1"
+  },
+  "research_performance_aggregation_performed": false,
+  "checks": [
+    {
+      "name": "Frozen Exp2, Exp3, and manifest hashes match",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 129 outer SVM model runs",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 1548 inner tuning-summary rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 1392 outer prediction rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly one selected configuration per outer fold/modality",
+      "status": "PASS"
+    },
+    {
+      "name": "Selected configurations reproduce frozen selection rule",
+      "status": "PASS"
+    },
+    {
+      "name": "All outer folds preserve subject isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "Every outer test row receives one prediction per modality",
+      "status": "PASS"
+    },
+    {
+      "name": "All predicted labels are Attend/Distract",
+      "status": "PASS"
+    },
+    {
+      "name": "All decision values are finite",
+      "status": "PASS"
+    },
+    {
+      "name": "Scaler records exist for all 129 outer SVM runs",
+      "status": "PASS"
+    }
+  ]
+}

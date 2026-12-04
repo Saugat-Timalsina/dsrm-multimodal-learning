@@ -1,0 +1,4 @@
+# Preserve original Windows line endings and frozen binary identities on checkout.
+* -text
+*.png binary
+*.pdf binary

@@ -1,0 +1,161 @@
+{
+  "phase": "Phase 5 V2",
+  "freeze_status": "FINAL SCIENTIFIC FREEZE",
+  "purpose": "Final pre-modeling feature-table freeze for Phase 6 empirical analysis.",
+  "created_utc": "2026-09-25T00:24:49.972837+00:00",
+  "supersedes": {
+    "phase5_v1_status": "SUPERSEDED — PRE-SOURCE-VALIDATION FREEZE",
+    "phase5_v1_freeze_manifest": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\archive\\phase5_v1_non_derivative\\phase5_feature_table_freeze.json",
+    "phase5_v1_manifest_sha256": "d6664f4707168290bc5ccfcc6353082337e59a769d700f607600a859a5f07139",
+    "reason": "Condition-blind EEG source audit demonstrated that released derivative and non-derivative EEG were not analytically equivalent for the frozen EEG features. V2 therefore uses released derivative EEG and corrects the band-integration boundary implementation before final model evaluation."
+  },
+  "analysis_structure": {
+    "primary_experiments": [
+      2,
+      3
+    ],
+    "experiments_analyzed_separately": true,
+    "pooled_analysis": "secondary robustness analysis only",
+    "target": "Attend vs. Distract experimental condition",
+    "construct_warning": "Condition is confounded with session order, repeated video exposure, habituation, and concurrent descending-subtraction task."
+  },
+  "experiment_2": {
+    "rows": 250,
+    "participants": 25,
+    "condition_counts": {
+      "Attend": 125,
+      "Distract": 125
+    },
+    "predictor_count": 15,
+    "duplicate_trial_keys": 0,
+    "videos_per_participant": 5,
+    "feature_table": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\features_v2\\exp2_features_v2.csv",
+    "feature_table_sha256": "e9c05aded26efd92b06f4cf4501369860a16042ba0a3413f8f91d67142c7da48"
+  },
+  "experiment_3": {
+    "rows": 214,
+    "participants": 18,
+    "condition_counts": {
+      "Attend": 107,
+      "Distract": 107
+    },
+    "predictor_count": 15,
+    "duplicate_trial_keys": 0,
+    "usual_videos_per_participant": 6,
+    "sub17_retained_videos": 5,
+    "feature_table": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\features_v2\\exp3_features_v2.csv",
+    "feature_table_sha256": "bb311bb7f2372e0a3244847222422c948c634064a5d464d635df4569ab7e34f1",
+    "amendment": "sub-17 Stim-02 excluded from both Attend and Distract to preserve matched stimulus/condition balance after one derivative EEG file was found missing."
+  },
+  "eeg": {
+    "source": "released derivative EEG BDF",
+    "sampling_rate_hz": 128.0,
+    "channels": 64,
+    "window_seconds": 120.0,
+    "samples_per_window": 15360,
+    "welch": {
+      "window": "hann",
+      "nperseg": 512,
+      "noverlap": 256,
+      "nfft": 512,
+      "frequency_resolution_hz": 0.25
+    },
+    "bands_hz": {
+      "theta": [
+        4.0,
+        8.0
+      ],
+      "alpha": [
+        8.0,
+        13.0
+      ],
+      "beta": [
+        13.0,
+        30.0
+      ]
+    },
+    "band_integration": "complete inclusive frequency interval with trapezoidal integration",
+    "feature_count": 12,
+    "feature_construction": "absolute band power computed channel-wise; log10 transformation applied channel-wise; log powers averaged within frozen frontal, central, parietal, and occipital regions"
+  },
+  "ecg": {
+    "feature_count": 3,
+    "features": [
+      "mean_hr",
+      "rmssd",
+      "sdnn"
+    ],
+    "carry_forward_rule": "V1 validated ECG features retained for V2 rows; independent QC verified numerical identity within absolute tolerance 1e-12."
+  },
+  "fusion": {
+    "type": "early feature-level concatenation",
+    "predictor_count": 15
+  },
+  "phase6_constraints": {
+    "models": [
+      "SVM",
+      "Random Forest",
+      "kNN"
+    ],
+    "evaluation": "subject-independent nested LOSO",
+    "primary_metrics": [
+      "balanced accuracy",
+      "macro-F1"
+    ],
+    "normalization": "fit StandardScaler only on training participants within each relevant fold",
+    "restart_required": true,
+    "preliminary_phase6_scores": "engineering diagnostics only; not research results and not reusable for hyperparameter selection"
+  },
+  "performance_independence": {
+    "condition_distribution_used_for_amendment": false,
+    "outer_test_performance_used_for_amendment": false,
+    "model_results_used_for_source_choice": false
+  },
+  "source_audit": {
+    "rows_scheduled": 466,
+    "successful_pairs": 465,
+    "missing_derivative_count": 1,
+    "failed_comparisons": 0,
+    "v1_reproduction": {
+      "tolerance": 1e-08,
+      "evaluated_rows": 466,
+      "pass_count": 466,
+      "fail_count": 0,
+      "maximum_absolute_difference": 1.7763568394002505e-15
+    },
+    "summary_path": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\amendment_eeg_source\\eeg_source_sensitivity_summary.json",
+    "summary_sha256": "00d0a9a67ccdc50ef61832d705200f9c42369791d7f755cd7195dbb284e3e1f2"
+  },
+  "qc": {
+    "independent_qc_status": "PASS",
+    "independent_qc_path": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\logs_v2\\phase5_v2_independent_qc.json",
+    "independent_qc_sha256": "83b68f7ee89bb0b6ff1f8c9fd96585cc4c3d7fd268f8cc27227b1be203ee5272",
+    "feature_extraction_summary": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\logs_v2\\phase5_v2_feature_extraction_summary.json",
+    "feature_extraction_summary_sha256": "0a1183c3eb261e8241f7350303a03af500b796d4883f247804ac195a314ef053",
+    "exclusion_log": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\qc_v2\\phase5_v2_exclusions.csv",
+    "exclusion_log_sha256": "4e1070559f1428b0c098c6f426729b267fb6a859b4f0d88b82302e4e5afe24c2"
+  },
+  "amendment_records": {
+    "eeg_source_decision": {
+      "path": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\PHASE5_V2_EEG_SOURCE_DECISION.md",
+      "sha256": "9028a77b27dece72840ac8e5004f1fe0631193b36807844255fd234cb247b0cb"
+    },
+    "band_integration_decision": {
+      "path": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\PHASE5_V2_BAND_INTEGRATION_DECISION.md",
+      "sha256": "ebf3c05228f73417218857c79d5df5615777b3d6f056001a3e1a9f8cc52fff06"
+    },
+    "config": {
+      "path": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\config\\eeg_feature_extraction_v2.json",
+      "sha256": "2b8b0b6024dd54db4e62a2692dcb7a28804d7c0ca89e275570d24b64762e5f50"
+    }
+  },
+  "prohibited_post_freeze_changes": [
+    "Do not change EEG source in response to model performance.",
+    "Do not change EEG bands, regions, window duration, or feature definitions after viewing results.",
+    "Do not alter ECG QC thresholds after viewing performance.",
+    "Do not alter the V2 row set after viewing performance.",
+    "Do not expand model hyperparameter grids based on outer-test results."
+  ],
+  "change_control": "Any future genuine data or implementation error must be documented prospectively as a versioned correction with a new manifest. Performance alone is never a valid reason to modify the frozen pipeline.",
+  "dsrm_scope": "The empirical ML study evaluates offline physiological state-estimation components and modality contribution. It does not validate a real-time closed-loop adaptive-learning system."
+}

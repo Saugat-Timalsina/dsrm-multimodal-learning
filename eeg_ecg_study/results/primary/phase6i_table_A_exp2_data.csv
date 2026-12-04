@@ -1,0 +1,2 @@
+experiment,participant_n,row_count,attend_rows,distract_rows,eeg_feature_count,ecg_feature_count,fusion_feature_count,target,v2_amendment_note
+2,25,250,125,125,12,3,15,Attend vs. Distract experimental condition,No V2 trial exclusion.

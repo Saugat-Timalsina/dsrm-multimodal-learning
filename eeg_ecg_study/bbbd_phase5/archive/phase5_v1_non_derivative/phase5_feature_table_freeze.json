@@ -1,0 +1,192 @@
+{
+  "phase": "Phase 5 — Local Data Pipeline Implementation",
+  "artifact": "Final feature-table freeze manifest",
+  "status": "VERIFIED AND FROZEN — READY FOR MODELING PROTOCOL IMPLEMENTATION",
+  "primary_analysis_structure": {
+    "experiment_2": "separate primary analysis",
+    "experiment_3": "separate primary analysis",
+    "pooled_analysis": "secondary robustness analysis only"
+  },
+  "target": "Attentive vs. Distracted experimental condition",
+  "construct_validity_note": "The fixed Attentive-to-Distracted order confounds condition with repeated exposure, session order, habituation, and the concurrent subtraction task.",
+  "feature_tables": {
+    "experiment_2": {
+      "path": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\features\\exp2_features.csv",
+      "sha256": "cad14306217f7b7b4ed7df16bc941d9edcbabaf54ffef79b990a40054029ab0d",
+      "rows": 250,
+      "participants": 25,
+      "condition_counts": {
+        "Attend": 125,
+        "Distract": 125
+      },
+      "predictor_count": 15,
+      "predictors": [
+        "eeg_theta_frontal_log10_power",
+        "eeg_theta_central_log10_power",
+        "eeg_theta_parietal_log10_power",
+        "eeg_theta_occipital_log10_power",
+        "eeg_alpha_frontal_log10_power",
+        "eeg_alpha_central_log10_power",
+        "eeg_alpha_parietal_log10_power",
+        "eeg_alpha_occipital_log10_power",
+        "eeg_beta_frontal_log10_power",
+        "eeg_beta_central_log10_power",
+        "eeg_beta_parietal_log10_power",
+        "eeg_beta_occipital_log10_power",
+        "mean_hr",
+        "rmssd",
+        "sdnn"
+      ],
+      "all_predictors_finite": true,
+      "duplicate_trial_keys": 0,
+      "feature_qc_counts": {
+        "PASS": 250
+      },
+      "window_length_s": 120.0,
+      "status": "VERIFIED AND FROZEN"
+    },
+    "experiment_3": {
+      "path": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\features\\exp3_features.csv",
+      "sha256": "cd561699540c5fc77079c3f4b33f2deec9088f2817217adc2ceb5abacf8b0cfe",
+      "rows": 216,
+      "participants": 18,
+      "condition_counts": {
+        "Attend": 108,
+        "Distract": 108
+      },
+      "predictor_count": 15,
+      "predictors": [
+        "eeg_theta_frontal_log10_power",
+        "eeg_theta_central_log10_power",
+        "eeg_theta_parietal_log10_power",
+        "eeg_theta_occipital_log10_power",
+        "eeg_alpha_frontal_log10_power",
+        "eeg_alpha_central_log10_power",
+        "eeg_alpha_parietal_log10_power",
+        "eeg_alpha_occipital_log10_power",
+        "eeg_beta_frontal_log10_power",
+        "eeg_beta_central_log10_power",
+        "eeg_beta_parietal_log10_power",
+        "eeg_beta_occipital_log10_power",
+        "mean_hr",
+        "rmssd",
+        "sdnn"
+      ],
+      "all_predictors_finite": true,
+      "duplicate_trial_keys": 0,
+      "feature_qc_counts": {
+        "PASS": 216
+      },
+      "window_length_s": 120.0,
+      "status": "VERIFIED AND FROZEN"
+    }
+  },
+  "feature_design": {
+    "analysis_window_s": 120.0,
+    "windows_per_trial": 1,
+    "overlap_between_ml_windows": false,
+    "eeg": {
+      "predictor_count": 12,
+      "bands_hz": {
+        "theta": "[4, 8)",
+        "alpha": "[8, 13)",
+        "beta": "[13, 30]"
+      },
+      "regions": [
+        "frontal",
+        "central",
+        "parietal",
+        "occipital"
+      ],
+      "representation": "regional mean of channel-level log10 absolute Welch band power"
+    },
+    "ecg": {
+      "predictor_count": 3,
+      "features": [
+        "mean_hr",
+        "rmssd",
+        "sdnn"
+      ],
+      "units": {
+        "mean_hr": "beats_per_minute",
+        "rmssd": "milliseconds",
+        "sdnn": "milliseconds"
+      }
+    },
+    "fusion": {
+      "type": "early feature-level concatenation",
+      "predictor_count": 15
+    }
+  },
+  "eeg_source_decision": {
+    "source_type": "uniform non-derivative released EEG BDF",
+    "verified_trial_count": 466,
+    "reason": "All 466 frozen trials have readable uniform non-derivative EEG BDFs. One Experiment 3 derivative EEG product is absent; mixing derivative and non-derivative sources was therefore avoided."
+  },
+  "rr_qc": {
+    "status": "VERIFIED AND FROZEN",
+    "minimum_rr_s": 0.3,
+    "maximum_rr_s": 2.0,
+    "minimum_valid_rr_count": 30,
+    "minimum_valid_rr_proportion": 0.8,
+    "rmssd_rule": "Only originally adjacent RR intervals are differenced when both intervals are valid.",
+    "all_windows_passed": true,
+    "experiment_3_invalid_rr_intervals": 1
+  },
+  "normalization": {
+    "applied_to_frozen_tables": false,
+    "future_rule": "Fit z-standardization only on training participants inside each LOSO fold."
+  },
+  "modeling_status": {
+    "models_trained": false,
+    "hyperparameters_tuned": false,
+    "modality_performance_compared": false,
+    "balanced_accuracy_computed": false,
+    "macro_f1_computed": false
+  },
+  "environment": {
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scipy": "1.17.1",
+    "mne": "1.13.2"
+  },
+  "frozen_config_files": {
+    "config/feature_config.json": {
+      "sha256": "a03221fd6e4c9a0d9723a404daf70237620a380b4e2fcfbb1ff77ea14199f76d",
+      "size_bytes": 3301
+    },
+    "config/eeg_feature_extraction.json": {
+      "sha256": "7919f75be55a194d8d7bd270152ccb43251f96df5620a6b0ca098cfad8590ea8",
+      "size_bytes": 3639
+    },
+    "config/rr_qc_rule.json": {
+      "sha256": "c09f9f3fc5c62c0a7e02c2572bea546e409a5203e3a47c70099813101cca578f",
+      "size_bytes": 1530
+    },
+    "config/eeg_channel_region_mapping.json": {
+      "sha256": "03e52ee059955667291ab084a4fec58442c57c97fa22f9ec18112c0a80f954ce",
+      "size_bytes": 2337
+    }
+  },
+  "frozen_implementation_files": {
+    "src/bbbd_phase5/feature_pipeline.py": {
+      "sha256": "442b308f7f45e4d03b96953766db5bccd7c837a75cea2ec4eee97706580d194b",
+      "size_bytes": 22059
+    },
+    "scripts/10_extract_exp2_features.py": {
+      "sha256": "db6c9875f1bda332b61a0a93d98afec2d5b68cdbd95b815c2e6c4b5c6ab5c3b6",
+      "size_bytes": 17522
+    },
+    "scripts/11_extract_exp3_features.py": {
+      "sha256": "54645ffdf848e566028aeda10f859f8a10db93f98fc07161c272444e35951645",
+      "size_bytes": 14868
+    }
+  },
+  "change_control": {
+    "rule": "After this manifest is created, feature definitions, source selection, windowing, RR thresholds, channel mapping, PSD settings, and frozen feature tables must not be changed based on model results.",
+    "exception": "A documented implementation or data error may trigger a versioned correction, requiring regeneration and a new manifest."
+  },
+  "interpretation_scope": "The offline archival-data study evaluates learner-state estimation components and modality contribution for the DSRM framework. It does not validate a real-time closed-loop adaptive-learning system."
+}

@@ -1,0 +1,38 @@
+{
+  "phase": "Phase 5 — Local Data Pipeline Implementation",
+  "artifact": "Window-level RR interval quality-control rule",
+  "status": "VERIFIED FROM LOCAL FILE + IMPLEMENTATION DECISION — FROZEN",
+  "scope": {
+    "applies_to": "R-peak-derived RMSSD and SDNN",
+    "window_length_s": 120.0,
+    "condition_blind": true,
+    "model_performance_used": false
+  },
+  "rr_computation": {
+    "source": "released R-peak timestamps",
+    "formula": "RR_i = timestamp_(i+1) - timestamp_i",
+    "units": "seconds",
+    "window_rule": "Use only released R-peaks whose timestamps fall inside the frozen [window_start_s, window_end_s) interval."
+  },
+  "valid_rr_rule": {
+    "minimum_rr_s": 0.3,
+    "maximum_rr_s": 2.0,
+    "minimum_valid_rr_count": 30,
+    "minimum_valid_rr_proportion": 0.8
+  },
+  "window_pass_rule": {
+    "requirements": [
+      "At least 30 valid RR intervals remain after applying the absolute RR limits.",
+      "At least 80 percent of computed RR intervals are valid.",
+      "RMSSD is finite.",
+      "SDNN is finite."
+    ]
+  },
+  "failure_handling": {
+    "imputation": false,
+    "silent_drop": false,
+    "action": "Record qc_status=FAIL and exact failure_reason; review the trial before freezing final feature tables."
+  },
+  "evidence_label": "IMPLEMENTATION DECISION",
+  "rmssd_adjacency_rule": "Compute successive-RR differences only when both originally adjacent RR intervals are valid; do not create artificial adjacency across a removed invalid RR interval."
+}

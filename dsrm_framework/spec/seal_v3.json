@@ -1,0 +1,8 @@
+{
+  "scope": "release example only",
+  "files": {
+    "spec/schemas_v2.json": "c98a0d904cf68beccabc5e22cde97a1600c007a365f8ee9a97a86b1be3674bcf",
+    "spec/policy_v3.json": "5ca9bb788dbe7a19b7c772ca8553358a3546fbecf99456734d2665a5dcf12461",
+    "spec/reference_registry_v3.json": "e3918171f0fa61587e417f3bd6239411319c33c290c90fba96a427bfc5f84fea"
+  }
+}

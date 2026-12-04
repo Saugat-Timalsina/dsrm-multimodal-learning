@@ -1,0 +1,26 @@
+{
+  "phase": "Phase 5 Amendment — EEG Source Sensitivity Audit",
+  "status": "PENDING INTERPRETATION",
+  "rows_scheduled": 466,
+  "full_expected_rows": 466,
+  "pair_comparison_pass_count": 465,
+  "missing_derivative_count": 1,
+  "failed_comparison_count": 0,
+  "raw_v1_reproduction": {
+    "tolerance": 1e-08,
+    "evaluated_rows": 466,
+    "pass_count": 466,
+    "fail_count": 0,
+    "maximum_absolute_difference": 1.7763568394002505e-15
+  },
+  "analysis_constraints": {
+    "condition_labels_compared": false,
+    "classifier_fitted": false,
+    "model_performance_inspected": false,
+    "feature_definitions_changed": false
+  },
+  "outputs": {
+    "trial_level_csv": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\amendment_eeg_source\\eeg_source_sensitivity_trial_level.csv",
+    "feature_summary_csv": "C:\\Users\\Dell\\Desktop\\bbbd_phase5\\outputs\\amendment_eeg_source\\eeg_source_sensitivity_feature_summary.csv"
+  }
+}

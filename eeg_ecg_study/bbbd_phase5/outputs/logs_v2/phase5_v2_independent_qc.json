@@ -1,0 +1,33 @@
+{
+  "phase": "Phase 5 V2",
+  "step": "Independent freeze-candidate QC",
+  "status": "PASS",
+  "experiments": [
+    {
+      "experiment": 2,
+      "rows": 250,
+      "participants": 25,
+      "condition_counts": {
+        "Attend": 125,
+        "Distract": 125
+      },
+      "sha256": "e9c05aded26efd92b06f4cf4501369860a16042ba0a3413f8f91d67142c7da48"
+    },
+    {
+      "experiment": 3,
+      "rows": 214,
+      "participants": 18,
+      "condition_counts": {
+        "Attend": 107,
+        "Distract": 107
+      },
+      "sha256": "bb311bb7f2372e0a3244847222422c948c634064a5d464d635df4569ab7e34f1"
+    }
+  ],
+  "failure_count": 0,
+  "failures": [],
+  "ecg_carryforward_tolerance": 1e-12,
+  "normalization_performed": false,
+  "model_training_performed": false,
+  "performance_inspected": false
+}

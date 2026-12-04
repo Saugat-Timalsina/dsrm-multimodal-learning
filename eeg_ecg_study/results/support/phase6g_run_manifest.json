@@ -1,0 +1,109 @@
+{
+  "phase": "6G \u2014 Primary Metric Aggregation",
+  "gate": "PASS",
+  "input_prediction_hashes": {
+    "SVM": "f6cbdfd0428cf74eae05c100a99782ea85c863d502f25412d39d126055f65dc6",
+    "Random Forest": "7bfd1cfa333705e5a9382c545828d9e5d100527385ce275801c57b905e4f9f26",
+    "kNN": "398f50ea83dd434ea9e0748e5c65537130f63ebacbf030265a4dba3ddce887b9"
+  },
+  "models": [
+    "SVM",
+    "Random Forest",
+    "kNN"
+  ],
+  "modalities": [
+    "EEG",
+    "ECG",
+    "EEG+ECG"
+  ],
+  "experiments": [
+    2,
+    3
+  ],
+  "metrics": {
+    "balanced_accuracy": "mean of participant Attend recall and Distract recall",
+    "macro_f1": "unweighted mean of class-specific F1 for Attend and Distract",
+    "evaluation_level": "compute metrics for each held-out participant first, then arithmetic mean across participants"
+  },
+  "bootstrap": {
+    "method": "percentile participant bootstrap",
+    "confidence_level": 0.95,
+    "resamples": 10000,
+    "seed": 2026,
+    "numpy_percentile_method": "linear",
+    "rng": "numpy.random.default_rng",
+    "group_order": "Experiment 2 then 3; SVM, Random Forest, kNN; EEG, ECG, EEG+ECG"
+  },
+  "descriptive_diagnostics": "pooled outer-prediction confusion counts and class-specific recall only",
+  "modality_inference_performed": false,
+  "wilcoxon_tests_performed": false,
+  "holm_correction_performed": false,
+  "model_ranking_performed": false,
+  "started_utc": "2026-09-26T00:50:47.506255+00:00",
+  "finished_utc": "2026-09-26T00:50:50.110981+00:00",
+  "elapsed_seconds": 2.6038747999991756,
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1"
+  },
+  "checks": [
+    {
+      "name": "Each model contributes exactly 1392 frozen outer predictions",
+      "status": "PASS"
+    },
+    {
+      "name": "All files contain only Experiments 2/3 and EEG, ECG, EEG+ECG",
+      "status": "PASS"
+    },
+    {
+      "name": "No duplicate outer-prediction observation keys",
+      "status": "PASS"
+    },
+    {
+      "name": "SVM, Random Forest, and kNN prediction keys align exactly",
+      "status": "PASS"
+    },
+    {
+      "name": "Every prediction belongs to its held-out participant",
+      "status": "PASS"
+    },
+    {
+      "name": "Frozen participant and prediction-row counts hold in every group",
+      "status": "PASS"
+    },
+    {
+      "name": "Held-out trial structure matches frozen Exp2/Exp3 cohorts",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 387 participant-level metric rows produced",
+      "status": "PASS"
+    },
+    {
+      "name": "Participant balanced accuracy equals mean Attend/Distract recall",
+      "status": "PASS"
+    },
+    {
+      "name": "Participant recalls, balanced accuracy, and macro-F1 are finite and within [0,1]",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 18 primary performance-summary rows produced",
+      "status": "PASS"
+    },
+    {
+      "name": "Every summary uses the correct participant N",
+      "status": "PASS"
+    },
+    {
+      "name": "All 95% participant-bootstrap CI bounds are finite and within [0,1]",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 18 pooled confusion/class-recall diagnostic rows produced",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "phase": "6E \u2014 Final Random Forest Analysis",
+  "gate": "PASS",
+  "seed": 2026,
+  "started_utc": "2026-09-25T02:28:01.303946+00:00",
+  "finished_utc": "2026-09-25T09:02:10.925758+00:00",
+  "elapsed_seconds": 23649.6220455,
+  "input_hashes": {
+    "exp2": "e9c05aded26efd92b06f4cf4501369860a16042ba0a3413f8f91d67142c7da48",
+    "exp3": "bb311bb7f2372e0a3244847222422c948c634064a5d464d635df4569ab7e34f1",
+    "manifest": "94d21acc379ea5f70e87ac70878768857a882aa2862874d4069074f142f642e3"
+  },
+  "expected_hashes": {
+    "exp2": "e9c05aded26efd92b06f4cf4501369860a16042ba0a3413f8f91d67142c7da48",
+    "exp3": "bb311bb7f2372e0a3244847222422c948c634064a5d464d635df4569ab7e34f1",
+    "manifest": "94d21acc379ea5f70e87ac70878768857a882aa2862874d4069074f142f642e3"
+  },
+  "model": {
+    "class": "sklearn.ensemble.RandomForestClassifier",
+    "fixed_parameters": {
+      "n_estimators": 300,
+      "bootstrap": true,
+      "max_features": "sqrt",
+      "random_state": 2026
+    },
+    "computational_parameter": {
+      "n_jobs": -1
+    },
+    "grid": [
+      {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      {
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      {
+        "max_depth": 5,
+        "min_samples_leaf": 4
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 1
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 2
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 4
+      }
+    ],
+    "selection_rule": [
+      "highest mean inner-fold balanced accuracy",
+      "then highest mean inner-fold macro-F1",
+      "then first configuration in frozen grid order"
+    ],
+    "standardization": false
+  },
+  "modalities": {
+    "EEG": [
+      "eeg_theta_frontal_log10_power",
+      "eeg_theta_central_log10_power",
+      "eeg_theta_parietal_log10_power",
+      "eeg_theta_occipital_log10_power",
+      "eeg_alpha_frontal_log10_power",
+      "eeg_alpha_central_log10_power",
+      "eeg_alpha_parietal_log10_power",
+      "eeg_alpha_occipital_log10_power",
+      "eeg_beta_frontal_log10_power",
+      "eeg_beta_central_log10_power",
+      "eeg_beta_parietal_log10_power",
+      "eeg_beta_occipital_log10_power"
+    ],
+    "ECG": [
+      "mean_hr",
+      "rmssd",
+      "sdnn"
+    ],
+    "EEG+ECG": [
+      "eeg_theta_frontal_log10_power",
+      "eeg_theta_central_log10_power",
+      "eeg_theta_parietal_log10_power",
+      "eeg_theta_occipital_log10_power",
+      "eeg_alpha_frontal_log10_power",
+      "eeg_alpha_central_log10_power",
+      "eeg_alpha_parietal_log10_power",
+      "eeg_alpha_occipital_log10_power",
+      "eeg_beta_frontal_log10_power",
+      "eeg_beta_central_log10_power",
+      "eeg_beta_parietal_log10_power",
+      "eeg_beta_occipital_log10_power",
+      "mean_hr",
+      "rmssd",
+      "sdnn"
+    ]
+  },
+  "software": {
+    "python": "3.11.5",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1"
+  },
+  "research_performance_aggregation_performed": false,
+  "checks": [
+    {
+      "name": "Frozen Exp2, Exp3, and manifest hashes match",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 129 outer Random Forest model runs",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 1161 inner tuning-summary rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly 1392 outer prediction rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly one selected configuration per outer fold/modality",
+      "status": "PASS"
+    },
+    {
+      "name": "Selected configurations reproduce frozen selection rule",
+      "status": "PASS"
+    },
+    {
+      "name": "All outer folds preserve subject isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "Every outer test row receives one prediction per modality",
+      "status": "PASS"
+    },
+    {
+      "name": "All predicted labels are Attend/Distract",
+      "status": "PASS"
+    },
+    {
+      "name": "All positive-class probabilities are finite and within [0,1]",
+      "status": "PASS"
+    }
+  ]
+}

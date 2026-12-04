@@ -1,0 +1,39 @@
+{
+  "phase": "Phase 5 V2",
+  "status": "PENDING FINAL REVIEW",
+  "eeg_source": "released derivative EEG BDF",
+  "window_seconds": 120,
+  "sfreq_hz": 128,
+  "welch": {
+    "window": "hann",
+    "nperseg": 512,
+    "noverlap": 256,
+    "nfft": 512,
+    "frequency_resolution_hz": 0.25
+  },
+  "bands_hz": {
+    "theta": [
+      4.0,
+      8.0
+    ],
+    "alpha": [
+      8.0,
+      13.0
+    ],
+    "beta": [
+      13.0,
+      30.0
+    ]
+  },
+  "band_boundary_rule": "inclusive complete interval",
+  "feature_order": "channel-level absolute band power -> log10 -> regional arithmetic mean",
+  "ecg_features": [
+    "mean_hr",
+    "rmssd",
+    "sdnn"
+  ],
+  "ecg_v2_rule": "Carry forward previously validated V1 ECG values for retained rows.",
+  "experiment3_exclusion": "sub-17 Stim-02 excluded from both ses-01 and ses-02.",
+  "normalization_applied": false,
+  "model_training_performed": false
+}
