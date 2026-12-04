@@ -2,11 +2,11 @@
 
 I used Experiments 2 and 3 from the *Brain, Body, and Behavior Dataset* by Jens Madsen, Nikhil Kuppa and Lucas Parra. The recordings are available from [Zenodo](https://zenodo.org/records/22968459). The authors describe the experiments in [Scientific Data](https://doi.org/10.1038/s41597-026-07215-1).
 
-The file paths and sizes in the original study inventory match Zenodo version 1.1. An earlier release shares the archive checksums, so I cannot determine which download supplied the original files. Some file sizes differ in a later release. For comparisons with these results, please record the version and checksums you use.
+Version 1.1 is the Zenodo dataset release number. My labels V1 and V2 refer to [feature extraction revisions](../eeg_ecg_study/protocols/) within this project. The file paths and sizes in the original study inventory match Zenodo version 1.1. An earlier release shares the archive checksums, so I cannot determine which download supplied the original files. Some file sizes differ in a later release. For comparisons with these results, please record the version and checksums you use.
 
 ## Expected input layout
 
-Extract E2 and E3 separately. In a disposable workspace put `data` beside `bbbd_phase5`. For each `experiment2` or `experiment3` directory retain the BIDS hierarchy. Below, BASE denotes `sub-XX_ses-YY_task-stimZZ`.
+Extract Experiment 2 (E2) and Experiment 3 (E3) separately. In a disposable workspace put `data` beside `bbbd_phase5`. For each `experiment2` or `experiment3` directory retain the BIDS hierarchy. Below, BASE denotes `sub-XX_ses-YY_task-stimZZ`.
 
 ```text
 sub-XX/ses-YY/eeg/BASE_eeg.bdf

@@ -1,5 +1,7 @@
 # Inspecting the frozen study
 
+A *freeze* records the files used at a particular stage and their checksums. In this study, the first feature tables (V1) were revised before modelling. Phase 6 used the final tables (V2) for Experiments 2 and 3 (E2 and E3). See the [study history](../eeg_ecg_study/protocols/) and the separate [framework version history](../dsrm_framework/).
+
 Use a fresh checkout. All commands below start at the repository root in a POSIX shell. The first group requires only Python 3.11+ and reads saved records. The release checks ran with Python 3.12.16.
 
 ```sh
@@ -8,7 +10,7 @@ python3 -B reproducibility/verification/verify.py
 (cd dsrm_framework && python3 -B -m examples.demo)
 ```
 
-Expect E2 and E3 summaries, zero Holm rejections in each, and a synthetic vector in requested order. The verifier checks file sizes and SHA-256 against [the manifest](../RELEASE_MANIFEST.csv), checks distributed results against freeze hashes, compares primary Tables B/C to 6G/H, and recomputes mean differences and Holm adjustments. The manifest omits itself to avoid recursion. Git identifies the complete tree. A matching local manifest alone cannot authenticate authorship.
+Expect E2 and E3 summaries, zero Holm rejections in each, and a synthetic vector in requested order. The verifier checks file sizes and SHA-256 against [the manifest](../RELEASE_MANIFEST.csv), checks distributed results against freeze hashes, compares primary performance and contrast tables with the earlier metric and inference records (6G and 6H), and recomputes mean differences and Holm adjustments. The manifest omits itself to avoid recursion. Git identifies the complete tree. A matching local manifest alone cannot authenticate authorship.
 
 With authorized access to the original tree, also run
 

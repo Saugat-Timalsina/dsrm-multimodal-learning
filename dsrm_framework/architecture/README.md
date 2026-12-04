@@ -1,4 +1,6 @@
-# Phase 4E design and implementation crosswalk
+# From framework design to implementation
+
+Phase 4E is the design stage of the project. [Offline Contracts v0.3](../) is the software version that implements part of that design.
 
 The design separates evidence acquisition, compatibility checks, representation and later decisions. The release implements the offline portion shown below.
 

@@ -18,6 +18,6 @@ The primary comparisons did not establish a consistent gain from fusion. Some in
 
 ## Why the pooled results are secondary
 
-In the [pooled analysis](../eeg_ecg_study/results/secondary_pooled/), the SVM improved over cardiac features alone on both metrics after adjustment. Pooling combines different viewing protocols. It also treats each experiment and participant identifier pair as a separate group. I cannot establish whether repeated identifiers refer to the same person. If they do, the same person could appear in training and testing across experiments.
+In the [pooled analysis](../eeg_ecg_study/results/secondary_pooled/phase6j_table_C_pooled_modality_contrasts.csv), combining the signals improved the support vector machine over cardiac features alone by 11.67 percentage points in balanced accuracy (adjusted p = 0.017) and 0.1534 in macro-F1 (adjusted p = 0.010). These were the only two of the 12 secondary comparisons to pass Holm correction. Pooling combines different viewing protocols. It also treats each experiment and participant identifier pair as a separate group. I cannot establish whether repeated identifiers refer to the same person. If they do, the same person could appear in training and testing across experiments.
 
 The separate experiment results remain the basis for my conclusions. The [verification record](../reproducibility/known_limitations.md) describes the remaining gaps in the original processing history.

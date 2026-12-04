@@ -2,7 +2,21 @@
 
 I developed this part of the framework to handle a practical problem. Two streams can contain valid numbers and still refer to different trials or different time intervals. Before combining them, the software checks their identity, timing, validity and permitted use.
 
-The November 28 project review covered this offline implementation. Independent transfer evaluation is still pending. I have not tested the framework as a live intervention or measured its effect on learning.
+A **contract** is a rule about the information a record must contain and what the software may do with it. **Offline** means the code works with existing records or synthetic examples. It does not collect live signals or deliver an intervention.
+
+## What changed in version 0.3?
+
+The version number belongs to this software. The package reports `0.3.0`, abbreviated here to **v0.3**. The [EEG and cardiac feature tables](../eeg_ecg_study/protocols/) use a separate V1/V2 numbering scheme.
+
+| Software version | Change |
+|---|---|
+| v0.1 | Introduced the offline interfaces for reading records, checking timing and validity, and combining synthetic features. |
+| v0.2 | Tightened checks on requests, individual records and the files used to verify integrity. |
+| v0.3 | Checks the names of requested inputs before deciding whether the inputs are available. A malformed name leads to rejection. A valid request with missing data can lead to abstention. |
+
+Individual files also have revision numbers. For example, `schemas_v2.json` defines record formats and `policy_v3.json` defines permitted operations. Both belong to the v0.3 implementation.
+
+The November 28 project review covered the original offline implementation. Independent transfer evaluation is still pending. I have not tested the framework as a live intervention or measured its effect on learning.
 
 [Source code](offline_contracts/) · [Schemas and policy](spec/) · [Architecture](architecture/) · [Example](examples/) · [Tests](tests/)
 
